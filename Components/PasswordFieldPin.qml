@@ -1,5 +1,5 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
 TextField {
@@ -10,7 +10,7 @@ TextField {
     placeholderText: "PIN"
     placeholderTextColor: "white"
 
-    property alias text: passwordFieldPin.text
+    // property alias text: passwordFieldPin.text
 
     echoMode: TextInput.Password ? TextInput.Password : TextInput.Normal
     selectionColor: config.color

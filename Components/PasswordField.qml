@@ -1,5 +1,5 @@
-import QtQuick 6.7
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
 TextField {
@@ -10,7 +10,7 @@ TextField {
     placeholderText: "Password"
     placeholderTextColor: "white"
 
-    property alias text: passwordField.text
+    // property alias text: passwordField.text
 
     echoMode: TextInput.Password ? TextInput.Password : TextInput.Normal
     selectionColor: config.color
@@ -113,6 +113,7 @@ TextField {
         }
 
         onClicked: {
+            keyboardText.text = "off"
             truePass.visible = true
             passwordField.visible = false
             passwordField.enabled = false

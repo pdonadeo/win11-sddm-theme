@@ -1,7 +1,8 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
+import QtQuick.VirtualKeyboard
 import QtMultimedia
 import "Components"
 
@@ -12,17 +13,22 @@ Item {
 
     FontLoader {
         id: segoeui
-        source: Qt.resolvedUrl("fonts/Segoe-UI-Variable-Static-Display.ttf")
+        source: Qt.resolvedUrl("fonts/segoeui.ttf")
     }
 
     FontLoader {
         id: segoeuisb
-        source: Qt.resolvedUrl("fonts/Segoe-UI-Variable-Static-Display-Semibold.ttf")
+        source: Qt.resolvedUrl("fonts/segoeuisb.ttf")
+    }
+
+    FontLoader {
+        id: segoeuil
+        source: Qt.resolvedUrl("fonts/segoeuil.ttf")
     }
 
     FontLoader {
         id: iconfont
-        source: Qt.resolvedUrl("fonts/Segoe-Fluent-Icons.ttf")
+        source: Qt.resolvedUrl("fonts/iconfont.ttf")
     }
 
     Rectangle {
@@ -280,6 +286,189 @@ Item {
         opacity: 0
 
         Item {
+            Item {
+                id: keyboardContainer
+                parent: root
+                z: 100
+
+                width: Screen.width / 2
+                height: inputPanel.height
+
+                x: (Screen.width - width) / 2
+                y: (Screen.height / 2) + 150
+
+                Rectangle {
+                    id: dragBar
+                    height: 30
+                    width: parent.width
+                    color: "white"
+                    x: 8
+
+                    anchors.bottom: inputPanel.top
+                    anchors.bottomMargin: 0
+
+                    state: "off"
+
+                    MouseArea {
+                        anchors.fill: parent
+                        cursorShape: Qt.SizeAllCursor
+
+                        drag.target: keyboardContainer
+                        drag.axis: Drag.XAndYAxis
+                        drag.minimumX: -Screen.width
+                        drag.maximumX: Screen.width
+                        drag.minimumY: -Screen.height
+                        drag.maximumY: Screen.height
+                    }
+
+                    Image {
+                        source: "Assets/osk-icon.png"
+                        width: 17
+                        height: 17
+                        anchors.left: parent.left
+                        anchors.leftMargin: 10
+                        anchors.top: parent.top
+                        anchors.topMargin: 8
+                    }
+
+                    Text {
+                        text: "On-Screen Keyboard"
+                        anchors.left: parent.left
+                        anchors.leftMargin: 35
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: "black"
+                        font.pointSize: 9
+                        font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI" : segoeui.name
+                        renderType: Text.NativeRendering
+                    }
+
+                    Rectangle {
+                        id: closeBtn
+                        width: 46
+                        height: parent.height - 1
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+
+                        color: closeT.containsMouse ? "#C42B1C" : "transparent"
+
+                        Text {
+                            text: "×"
+                            color: closeT.containsMouse ? "white" : "#040404"
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: -6
+                            anchors.bottomMargin: 1
+                            font.pixelSize: 27
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display Light" : segoeuil.name
+                            renderType: Text.NativeRendering
+                        }
+
+                        MouseArea {
+                            id: closeT
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            preventStealing: true
+
+                            onClicked: {
+                                keyboardText.text = "off"
+                            }
+                        }
+                    }
+
+                    Rectangle {
+                        id: maxBtn
+                        width: 46
+                        height: parent.height - 1
+                        anchors.right: closeBtn.left
+                        anchors.top: parent.top
+
+                        Text {
+                            text: "▢"
+                            color: "#80686868"
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.topMargin: 5
+                            font.pixelSize: 13
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display Light" : segoeuil.name
+                            renderType: Text.NativeRendering
+                        }
+
+                        MouseArea {
+                            id: maxT
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            preventStealing: true
+                        }
+                    }
+
+                    Rectangle {
+                        id: minBtn
+                        width: 46
+                        height: parent.height - 1
+                        anchors.right: maxBtn.left
+                        anchors.top: parent.top
+
+                        color: minT.containsMouse ? "#E9E9E9" : "transparent"
+
+                        Text {
+                            text: "–"
+                            color: "#040404"
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.top: parent.top
+                            anchors.bottomMargin: 1
+                            font.pixelSize: 20
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display Light" : segoeuil.name
+                            renderType: Text.NativeRendering
+                        }
+
+                        MouseArea {
+                            id: minT
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            preventStealing: true
+
+                            onClicked: {
+                                keyboardText.text = "off"
+                            }
+                        }
+                    }
+
+                    states: [
+                        State {
+                            name: "on"
+                            when: sessionText.text  === "on"
+                            PropertyChanges { target: dragBar; visible: true; enabled: true }
+                        },
+                        State {
+                            name: "off"
+                            when: sessionText.text  === "off"
+                            PropertyChanges { target: dragBar; visible: false; enabled: false }
+                        }
+                    ]
+                }
+
+                InputPanel {
+                    id: inputPanel
+                    width: parent.width
+                    x: 8
+
+                    states: [
+                        State {
+                            name: "on"
+                            when: sessionText.text === "on"
+                            PropertyChanges { target: inputPanel; visible: true; enabled: true }
+                        },
+                        State {
+                            name: "off"
+                            when: sessionText.text === "off"
+                            PropertyChanges { target: inputPanel; visible: false; enabled: false }
+                        }
+                    ]
+                }
+            }
+
             Component {
                 id: userDelegate
 
@@ -298,8 +487,10 @@ Item {
 
                     property int session: sessionPanel.session
 
+                    visible: ListView.isCurrentItem
+                    enabled: ListView.isCurrentItem
+                    height: 0
                     width: 296
-                    height: 500
 
                     Connections {
                       target: sddm
@@ -325,48 +516,6 @@ Item {
                         }
 
                         function onLoginSucceeded() {}
-                    }
-
-                    Rectangle {
-                        width: Screen.width
-                        height: Screen.height
-                        color: "transparent"
-
-                        Image {
-                            id: fakebg
-                            anchors.fill: parent
-                            width: parent.width
-                            height: parent.height
-                            source: config.background
-                            visible: false
-                        }
-
-                        GaussianBlur {
-                            anchors.fill: fakebg
-                            source: fakebg
-                            radius: 60
-                            samples: 50
-                        }
-
-                        Rectangle {
-                            anchors.fill: parent
-                            width: parent.width
-                            height: parent.height
-                            color: "#1A000000"
-                        }
-
-                        x: {
-                            if(1680 === Screen.width)
-                                -Screen.width / 2 + 28
-                            else if(1600 === Screen.width)
-                                -Screen.width / 2 + 34
-                            else
-                                -Screen.width / 2 + 11
-                        }
-
-                        // bad idea? yeah but it will work for most of the people. try to come up with something better than this.
-
-                        y: -Screen.height/2
                     }
 
                     Image {
@@ -436,6 +585,7 @@ Item {
                         }
 
                         Keys.onReturnPressed: {
+                            keyboardText.text = "off"
                             truePass.visible = true
                             passwordField.visible = false
                             passwordField.enabled = false
@@ -451,6 +601,7 @@ Item {
                         }
 
                         Keys.onEnterPressed: {
+                            keyboardText.text = "off"
                             truePass.visible = true
                             passwordField.visible = false
                             passwordField.enabled = false
@@ -477,12 +628,11 @@ Item {
                         property int pinSize: config.PinSize
 
                         function calculateTopValue(size) {
-                            return parseInt('9'.repeat(size));
+                            return Math.pow(10, size) - 1;
                         }
 
-                        validator: IntValidator {
-                            bottom: 1
-                            top: calculateTopValue(pinSize)
+                        validator: RegularExpressionValidator {
+                            regularExpression: new RegExp("\\d{1," + passwordFieldPin.pinSize + "}")
                         }
 
                         onTextChanged: {
@@ -496,7 +646,8 @@ Item {
                                 revealButton.visible = false
                             }
 
-                            if (config.PinSize == passwordFieldPin.length) {
+                            if (config.PinSize === passwordFieldPin.length) {
+                                keyboardText.text = "off"
                                 falsePass.visible = true
                                 passwordField.visible = false
                                 passwordField.enabled = false
@@ -606,7 +757,7 @@ Item {
 
                             FontLoader {
                                 id: animFont
-                                source: Qt.resolvedUrl("fonts/SegoeBoot-Semilight.woff")
+                                source: Qt.resolvedUrl("fonts/segoeuiboot.woff")
                             }
 
                             Text {
@@ -714,14 +865,440 @@ Item {
             id: powerPanel
         }
 
-        SessionPanel {
+        Item {
             id: sessionPanel
 
             anchors {
                 right: powerPanel.left
                 rightMargin: 10
             }
+
+            Text {
+                id: sessionText
+                text: keyboardText.text
+                visible: false
+            }
+
+            property int session: sessionList.currentIndex
+
+            implicitHeight: sessionButton.height
+            implicitWidth: sessionButton.width
+
+            DelegateModel {
+                id: sessionWrapper
+                model: sessionModel
+                delegate: ItemDelegate {
+                    id: sessionEntry
+                    width: parent.width
+                    height: 25
+                    highlighted: sessionList.currentIndex == index
+                    contentItem: Text {
+                        renderType: Text.NativeRendering
+                        font.weight: Font.Normal
+                        font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
+                        font.pointSize: 10
+                        verticalAlignment: Text.AlignVCenter
+                        color: "white"
+                        text: name
+
+                        Text {
+                            id: offon
+                            text: "Off"
+                            color: "white"
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
+                            font.pointSize: 10
+                            font.weight: Font.DemiBold
+                            renderType: Text.NativeRendering
+
+                            anchors {
+                                verticalCenter: parent.verticalCenter
+                                right: sessionLever.left
+                                rightMargin: 10
+                            }
+                        }
+
+                        Button {
+                            id: sessionLever
+                            width: 44
+                            height: 20
+                            z: 3
+
+                            anchors {
+                                right: parent.right
+                                rightMargin: 5
+                            }
+
+                            background: Rectangle {
+                                id: sessionLeverBackground
+                                color: "transparent"
+                                border.color: "white"
+                                border.width: 2
+                                radius: 180
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+
+                                onClicked: {
+                                    sessionList.currentIndex = index
+                                }
+                            }
+
+                            Button {
+                                id: leftblackLever
+                                width: 10
+                                height: 10
+
+                                anchors {
+                                    verticalCenter: parent.verticalCenter
+                                    left: parent.left
+                                    leftMargin: 5
+                                }
+
+                                background: Rectangle {
+                                    color: "white"
+                                    radius: 180
+                                }
+
+                                MouseArea {
+                                    anchors.fill: parent
+
+                                    onClicked: {
+                                        sessionList.currentIndex = index
+                                    }
+                                }
+                            }
+
+                            Button {
+                                id: rightblackLever
+                                width: 10
+                                height: 10
+                                visible: false
+
+                                anchors {
+                                    verticalCenter: parent.verticalCenter
+                                    right: parent.right
+                                    rightMargin: 5
+                                }
+
+                                background: Rectangle {
+                                    color: "white"
+                                    radius: 180
+                                }
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+
+                                onClicked: {
+                                    sessionList.currentIndex = index
+                                }
+                            }
+                        }
+                    }
+
+                    background: Rectangle {
+                        id: sessionEntryBackground
+                        color: "transparent"
+                    }
+
+                    states: [
+                        State {
+                            name: "focused"
+                            when: sessionEntry.focus
+                            PropertyChanges {
+                                target: sessionLeverBackground
+                                color: config.color
+                                border.color: config.color
+                            }
+                            PropertyChanges {
+                                target: rightblackLever
+                                visible: true
+                            }
+                            PropertyChanges {
+                                target: leftblackLever
+                                visible: false
+                            }
+                            PropertyChanges {
+                                target: offon
+                                text: "On"
+                            }
+                        },
+
+                        State {
+                            name: "pressed"
+                            when: sessionLever.down
+                            PropertyChanges {
+                                target: sessionLeverBackground
+                                color: "#B5B5B5"
+                            }
+                        }
+                    ]
+                }
+            }
+
+            Button {
+                id: sessionButton
+                width: 40
+                height: sessionButton.width
+                hoverEnabled: true
+
+                Text {
+                    color: "white"
+                    font.family: Qt.resolvedUrl("../fonts") ? "Segoe Fluent Icons" : iconfont.name
+                    text: String.fromCodePoint(0xe776)
+                    renderType: Text.NativeRendering
+                    font.pointSize: 13
+                    anchors.centerIn: sessionButton
+                }
+
+                ToolTip {
+                    id: sessionButtonTip
+
+                    delay: 1000
+                    timeout: 4800
+                    leftPadding: 9
+                    rightPadding: 9
+                    topPadding: 7
+                    bottomPadding: 7
+                    y: sessionButton.height + 5
+                    z: 2
+                    visible: sessionButton.hovered
+
+                    contentItem: Text {
+                        text: "Session"
+                        font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
+                        renderType: Text.NativeRendering
+                        color: "white"
+                    }
+
+                    background: Rectangle {
+                        color: "#2A2A2A"
+                        border.width: 1
+                        border.color: "#1A1A1A"
+                    }
+                }
+
+                background: Rectangle {
+                    id: sessionButtonBackground
+                    color: "transparent"
+                    radius: 5
+                }
+
+                states: [
+                    State {
+                        name: "pressed"
+                        when: sessionButton.down
+                        PropertyChanges {
+                            target: sessionButtonBackground
+                            color: "#50FFFFFF"
+                        }
+                    },
+
+                    State {
+                        name: "hovered"
+                        when: sessionButton.hovered
+                        PropertyChanges {
+                            target: sessionButtonBackground
+                            color: "#25FFFFFF"
+                        }
+                    },
+
+                    State {
+                        name: "selection"
+                        when: sessionPopup.visible
+                        PropertyChanges {
+                            target: sessionButtonBackground
+                            color: "transparent"
+                        }
+                    }
+                ]
+
+                onClicked: {
+                    sessionPopup.visible ? sessionPopup.close() : sessionPopup.open()
+                    sessionPopup.visible === sessionPopup.open ; sessionButton.state = "selection"
+                    sessionButtonTip.hide()
+                }
+            }
+
+            Popup {
+                id: sessionPopup
+                width: 250
+                height: 100
+                x: Math.round((parent.width - width) + 70)
+                y: Math.round(-sessionButton.height -(sessionPopup.height) + 35)
+                z: 3
+
+                topPadding: 10
+
+                background: Rectangle {
+                    color: "#2C2C2C"
+                    border.width: 1
+                    border.color: "#111111"
+                    radius: 4
+
+                    Button {
+                        id: screenKeyboard
+                        width: parent.width - 2
+                        height: 41
+                        x: 1
+                        y: 54
+                        z: 3
+                        visible: true
+                        enabled: true
+                        Text {
+                            color: "white"
+                            text: "On-Screen Keyboard"
+                            renderType: Text.NativeRendering
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
+                            font.pointSize: 10
+                            anchors {
+                                verticalCenter: parent.verticalCenter
+                                left: parent.left
+                                leftMargin: 15
+                            }
+                        }
+
+                        Text {
+                            id: keyboardText
+                            color: "transparent"
+                            text: "off"
+                            visible: false
+                        }
+
+                        states: [
+                            State {
+                                name: "on"
+                                PropertyChanges { target: keyboardText; text: "on" }
+                            },
+
+                            State {
+                                name: "off"
+                                PropertyChanges { target: keyboardText; text: "off" }
+                            }
+                        ]
+
+                        background: Rectangle {
+                            id: screenKeyboardBackground
+                            color: "transparent"
+                        }
+
+                        Text {
+                            id: koffon
+                            text: keyboardText.text === "on" ? "On" : "Off"
+                            color: "white"
+                            font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
+                            font.pointSize: 10
+                            font.weight: Font.DemiBold
+                            renderType: Text.NativeRendering
+
+                            anchors {
+                                verticalCenter: parent.verticalCenter
+                                right: screenKeyboardLever.left
+                                rightMargin: 10
+                            }
+                        }
+
+                        Button {
+                            id: screenKeyboardLever
+                            width: 44
+                            height: 20
+                            z: 3
+
+                            anchors {
+                                right: parent.right
+                                rightMargin: 16
+                                verticalCenter: parent.verticalCenter
+                            }
+
+                            background: Rectangle {
+                                id: screenKeyboardLeverBackground
+                                color: keyboardText.text === "on" ? config.color : "transparent"
+                                border.color: keyboardText.text === "on" ? config.color : "white"
+                                border.width: 2
+                                radius: 180
+                            }
+
+                            MouseArea {
+                                anchors.fill: screenKeyboardLever
+                                onClicked: { keyboardText.text = (keyboardText.text === "off" ? "on" : "off") }
+                            }
+
+                            Button {
+                                id: kleftblackLever
+                                width: 10
+                                height: 10
+                                visible: keyboardText.text === "off"
+                                anchors {
+                                    verticalCenter: parent.verticalCenter
+                                    left: parent.left
+                                    leftMargin: 5
+                                }
+
+                                background: Rectangle {
+                                    color: "white"
+                                    radius: 180
+                                }
+
+                                MouseArea {
+                                    anchors.fill: kleftblackLever
+                                    onClicked: keyboardText.text = "on"
+                                }
+                            }
+
+                            Button {
+                                id: krightblackLever
+                                width: 10
+                                height: 10
+                                visible: keyboardText.text === "on"
+                                anchors {
+                                    verticalCenter: parent.verticalCenter
+                                    right: parent.right
+                                    rightMargin: 5
+                                }
+                                background: Rectangle {
+                                    color: "white"
+                                    radius: 180
+                                }
+                                MouseArea {
+                                    anchors.fill: krightblackLever
+                                    onClicked: keyboardText.text = "off"
+                                }
+                            }
+                        }
+                    }
+                }
+
+                contentItem: ListView {
+                    id: sessionList
+                    implicitHeight: contentHeight + 11
+                    model: sessionWrapper
+                    currentIndex: sessionModel.lastIndex
+                    clip: true
+                    spacing: 23
+                    interactive: false
+                }
+
+                enter: Transition {
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        easing.type: Easing.OutCirc
+                    }
+                }
+
+                exit: Transition {
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 1
+                        to: 0
+                        easing.type: Easing.OutCirc
+                    }
+                }
+            }
         }
+
 
         LayoutPanel {
             id: layoutPanel
