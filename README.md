@@ -29,12 +29,11 @@
 Missing features from Windows 11 login screen that's planned to be added in the future:
 
 - Internet icons
-- On-Screen Keyboard
 - Successful login message [(this is a SDDM bug, waiting it to be fixed)](https://github.com/sddm/sddm/issues/1960)
 
 ## Requirements
 
->[!IMPORTANT]
+> [!CAUTION]
 >Please install [Segoe UI Variable Static Display](https://aka.ms/SegoeUIVariable) and
     [Segoe Fluent Icons](https://aka.ms/SegoeFluentIcons)
       font to use this SDDM theme!
@@ -42,6 +41,10 @@ Missing features from Windows 11 login screen that's planned to be added in the 
 You only need to have SDDM installed and don't need any other extra Qt 5 or 6 plugins to install!
 
 ## Installation
+
+> [!CAUTION]
+>This theme is being developed and tested on KDE Plasma! Only Qt 6 and higher versions are supported!
+>On paper, this theme should be able to work on other desktop environments and other Qt versions but you might need to install a Qt package for it.
 
 You can use installation script to install this theme, [required fonts](#requirements) and [Windows Cursors](https://github.com/birbkeks/windows-cursors)! 
 
@@ -51,7 +54,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
->[!IMPORTANT]
+> [!CAUTION]
 >Please make sure to install [required fonts](#requirements) first!
 
 ### From KDE Plasma system settings:
