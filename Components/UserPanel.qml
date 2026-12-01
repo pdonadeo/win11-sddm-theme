@@ -51,9 +51,9 @@ FocusScope {
 
         onStatusChanged: {
             if (icon.status == Image.Error)
-                icon.source = "../user-192.png"
+                "/home/paolo/.iface"
             else
-                "/var/lib/AccountsService/icons/" + name
+                "/home/paolo/.iface"
         }
 
         x: -(icon.width / 2)

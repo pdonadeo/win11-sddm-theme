@@ -63,7 +63,7 @@ Rectangle {
                 if (icon.status == Image.Error)
                     icon.source = "../user-192.png"
                 else
-                    "/var/lib/AccountsService/icons/" + name
+                    "/home/paolo/.iface"
             }
 
             x: 12
