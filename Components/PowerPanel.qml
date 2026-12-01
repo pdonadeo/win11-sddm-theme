@@ -1,11 +1,11 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 
 Item {
     Button {
         id: powerButton
-        height: 50
-        width: 50
+        width: 40
+        height: powerButton.width
         hoverEnabled: true
 
         Text {
@@ -13,7 +13,7 @@ Item {
             font.family:  Qt.resolvedUrl("../fonts") ? "Segoe Fluent Icons" : iconfont.name
             text: String.fromCodePoint(0xe7e8)
             renderType: Text.NativeRendering
-            font.pointSize: 16
+            font.pointSize: 13
             anchors.centerIn: powerButton
         }
 
@@ -56,7 +56,7 @@ Item {
                 when: powerButton.down
                 PropertyChanges {
                     target: powerButtonBackground
-                    color: "#33FFFFFF"
+                    color: "#50FFFFFF"
                 }
             },
 
@@ -65,7 +65,7 @@ Item {
                 when: powerButton.hovered
                 PropertyChanges {
                     target: powerButtonBackground
-                    color: "#1AFFFFFF"
+                    color: "#25FFFFFF"
                 }
             },
 
@@ -90,13 +90,13 @@ Item {
         id: powerPopup
         width: 133
         height: poweroffButton.height + rebootButton.height + sleepButton.height + 40
-        x: Math.round((powerButton.width - width) / 2) - 17
+        x: Math.round((powerButton.width - width) / 2) - 22
         y: -135
         z: 3
         topPadding: 10
 
         background: Rectangle {
-            color: "#2B2E2C"
+            color: "#E02B2E2C"
             border.color: "#E6121212"
             border.width: 1
             radius: 5

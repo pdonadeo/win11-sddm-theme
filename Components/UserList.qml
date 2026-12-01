@@ -1,6 +1,6 @@
-import QtQuick 2.15
-import QtQuick.Layouts 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
 
 Rectangle {
@@ -61,9 +61,9 @@ Rectangle {
 
             onStatusChanged: {
                 if (icon.status == Image.Error)
-                    icon.source = "../user-192.png"
+                    icon.source = "../Assets/user-192.png"
                 else
-                    "/home/paolo/.iface"
+                    "/var/lib/AccountsService/icons/" + name
             }
 
             x: 12

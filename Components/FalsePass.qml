@@ -1,5 +1,5 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 
 FocusScope {
 
@@ -42,6 +42,7 @@ FocusScope {
             color: "#35FFFFFF"
             border.color: "#35FFFFFF"
             border.width: 2
+            radius: 3
         }
 
         states: [
@@ -85,6 +86,7 @@ FocusScope {
                 color: "transparent"
                 border.color: "black"
                 border.width: 1
+                radius: 3
             }
         }
 
@@ -104,11 +106,14 @@ FocusScope {
                 color: "transparent"
                 border.color: "white"
                 border.width: 2
+                radius: 6
             }
 
             onClicked: {
                 falsePass.visible = false
 
+                keyboardText.text = "off"
+
                 passwordField.visible = config.PinMode === "off" ? true : false
                 passwordField.enabled = config.PinMode === "off" ? true : false
                 passwordField.focus = config.PinMode === "off" ? true : false
@@ -117,14 +122,21 @@ FocusScope {
                 passwordFieldPin.enabled = config.PinMode === "off" ? false : true
                 passwordFieldPin.focus = config.PinMode === "off" ? false : true
 
+                leftPanel.visible = listView2.count > 1 ? true : false
+                rightPanel.visible = true
+
                 passwordField.text = ""
 
                 passwordFieldPin.text = ""
+
+                capsOn.z = capsOn.state === "on" ? 2 : -1
             }
 
             Keys.onReturnPressed: {
                 falsePass.visible = false
 
+                keyboardText.text = "off"
+
                 passwordField.visible = config.PinMode === "off" ? true : false
                 passwordField.enabled = config.PinMode === "off" ? true : false
                 passwordField.focus = config.PinMode === "off" ? true : false
@@ -133,14 +145,21 @@ FocusScope {
                 passwordFieldPin.enabled = config.PinMode === "off" ? false : true
                 passwordFieldPin.focus = config.PinMode === "off" ? false : true
 
+                leftPanel.visible = listView2.count > 1 ? true : false
+                rightPanel.visible = true
+
                 passwordField.text = ""
 
                 passwordFieldPin.text = ""
+
+                capsOn.z = capsOn.state === "on" ? 2 : -1
             }
 
             Keys.onEnterPressed: {
                 falsePass.visible = false
 
+                keyboardText.text = "off"
+
                 passwordField.visible = config.PinMode === "off" ? true : false
                 passwordField.enabled = config.PinMode === "off" ? true : false
                 passwordField.focus = config.PinMode === "off" ? true : false
@@ -149,9 +168,14 @@ FocusScope {
                 passwordFieldPin.enabled = config.PinMode === "off" ? false : true
                 passwordFieldPin.focus = config.PinMode === "off" ? false : true
 
+                leftPanel.visible = listView2.count > 1 ? true : false
+                rightPanel.visible = true
+
                 passwordField.text = ""
 
                 passwordFieldPin.text = ""
+
+                capsOn.z = capsOn.state === "on" ? 2 : -1
             }
         }
     }

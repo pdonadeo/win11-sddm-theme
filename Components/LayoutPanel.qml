@@ -1,5 +1,5 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
+import QtQuick
+import QtQuick.Controls
 
 Item {
     implicitHeight: layoutButton.height
@@ -7,10 +7,79 @@ Item {
 
     signal valueChanged(int id)
 
-    // This gives an error but works, applying what the error says causes it to not work so this stays like that for a while.
-    onValueChanged: {
-        keyboard.currentLayout = id
-    }
+    // all of this is because keyboard.layouts[keyboard.currentLayout].shortName doesn't work btw. https://github.com/sddm/sddm/issues/2153
+        function getLayoutCode(longName) {
+            if (!longName) return "??";
+
+            var cleanName = longName.toLowerCase().trim();
+
+            var match = cleanName.match(/\(([^)]+)\)/);
+            if (match) {
+                return match[1].toUpperCase().substring(0, 2);
+            }
+
+            const map = {
+                "american": "US",
+                "arabic": "SA",
+                "australian": "AU",
+                "austrian": "AT",
+                "belgian": "BE",
+                "brazilian": "BR",
+                "british": "GB",
+                "bulgarian": "BG",
+                "canadian": "CA",
+                "chinese": "CN",
+                "croatian": "HR",
+                "czech": "CZ",
+                "danish": "DK",
+                "dutch": "NL",
+                "english": "US",
+                "estonian": "EE",
+                "farsi": "IR",
+                "filipino": "PH",
+                "finnish": "FI",
+                "french": "FR",
+                "german": "DE",
+                "greek": "GR",
+                "hebrew": "IL",
+                "hindi": "IN",
+                "hungarian": "HU",
+                "icelandic": "IS",
+                "indonesian": "ID",
+                "irish": "IE",
+                "italian": "IT",
+                "japanese": "JP",
+                "korean": "KR",
+                "latvian": "LV",
+                "lithuanian": "LT",
+                "malay": "MY",
+                "mexican": "MX",
+                "newzealand": "NZ",
+                "norwegian": "NO",
+                "polish": "PL",
+                "portuguese": "PT",
+                "romanian": "RO",
+                "russian": "RU",
+                "serbian": "RS",
+                "slovak": "SK",
+                "slovenian": "SI",
+                "spanish": "ES",
+                "swedish": "SE",
+                "swiss": "CH",
+                "thai": "TH",
+                "turkish": "TR",
+                "ukrainian": "UA",
+                "vietnamese": "VN"
+            };
+
+            if (map[cleanName]) return map[cleanName];
+
+            return longName.substring(0, 2).toUpperCase();
+        }
+
+        onValueChanged: (id) => {
+            keyboard.currentLayout = id
+        }
 
     DelegateModel {
         id: layoutWrapper
@@ -85,13 +154,13 @@ Item {
 
     Button {
         id: layoutButton
-        height: 50
-        width: 50
+        width: 40
+        height: layoutButton.width
         hoverEnabled: true
 
         Text {
             color: "white"
-            text: keyboard.layouts[keyboard.currentLayout].shortName
+            text: getLayoutCode(keyboard.layouts[keyboard.currentLayout].longName)
             font.family: Qt.resolvedUrl("../fonts") ? "Segoe UI Variable Static Display" : segoeui.name
             font.capitalization: Font.AllUppercase
             renderType: Text.NativeRendering
@@ -142,7 +211,7 @@ Item {
                 when: layoutButton.down
                 PropertyChanges {
                     target: layoutButtonBackground
-                    color: "#33FFFFFF"
+                    color: "#50FFFFFF"
                 }
             },
             State {
@@ -150,7 +219,7 @@ Item {
                 when: layoutButton.hovered
                 PropertyChanges {
                     target: layoutButtonBackground
-                    color: "#1AFFFFFF"
+                    color: "#25FFFFFF"
                 }
             },
             State {
@@ -174,7 +243,7 @@ Item {
         id: layoutPopup
         width: 121
         x: Math.round((parent.width - width) / 2)
-        y: Math.round(-layoutButton.height -(layoutPopup.height) + 45)
+        y: Math.round(-layoutButton.height -(layoutPopup.height) + 35)
         topPadding: 5
         bottomPadding: 5
         leftPadding: 0
